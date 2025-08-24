@@ -1,4 +1,4 @@
-package codes.vault.pgkbridge.fxml;
+package codes.vault.pgkbridge.controllers;
 
-public class AboutView {
+public class AboutController {
 }
