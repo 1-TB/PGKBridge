@@ -20,6 +20,8 @@ public class SettingsController implements Initializable {
     @FXML public TextField binPortField;
     @FXML public TextField jarPortField;
     @FXML public TextField pkgPortField;
+    @FXML public TextField localServerPortField;
+    @FXML public TextField pkgFolderPathField;
     @FXML public Button saveConfigBtn;
 
     @Override
@@ -39,6 +41,11 @@ public class SettingsController implements Initializable {
                 conf.hostPkgPortProperty(),
                 numConverter
         );
+        localServerPortField.textProperty().bindBidirectional(
+                conf.localServerPortProperty(),
+                numConverter
+        );
+        pkgFolderPathField.textProperty().bindBidirectional(conf.pkgFolderPathProperty());
 
 
     }

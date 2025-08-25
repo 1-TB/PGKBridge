@@ -3,6 +3,7 @@ module codes.vault.pgkbridge {
     requires javafx.fxml;
     requires com.google.gson;
     requires java.prefs;
+    requires java.net.http;
 
 
     opens codes.vault.pgkbridge to javafx.fxml;
