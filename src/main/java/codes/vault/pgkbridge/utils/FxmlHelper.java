@@ -3,9 +3,11 @@ package codes.vault.pgkbridge.utils;
 import codes.vault.pgkbridge.Main;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.layout.AnchorPane;
+import javafx.util.converter.IntegerStringConverter;
 
-public class fxmlHelper {
+public class FxmlHelper {
     public static void loadViewIntoPane(String fxmlPath, AnchorPane tagetPane){
         try{
             FXMLLoader loader = new FXMLLoader(Main.class.getResource(fxmlPath));
@@ -25,4 +27,5 @@ public class fxmlHelper {
         }
 
     }
+
 }

@@ -1,10 +1,7 @@
 package codes.vault.pgkbridge.controllers;
 
-import codes.vault.pgkbridge.utils.fxmlHelper;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Label;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.layout.AnchorPane;
@@ -12,7 +9,7 @@ import javafx.scene.layout.AnchorPane;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import static codes.vault.pgkbridge.utils.fxmlHelper.loadViewIntoPane;
+import static codes.vault.pgkbridge.utils.FxmlHelper.loadViewIntoPane;
 
 public class MainController implements Initializable {
     //Fxml

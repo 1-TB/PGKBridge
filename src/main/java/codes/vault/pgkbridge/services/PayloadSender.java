@@ -30,17 +30,17 @@ public class PayloadSender {
         }
     }
     public static void sendLapse(){
-        sendPayload(Main.class.getResource("payloads/Lapse1.2.jar").getPath(), Config.getHostIP(), Config.getHostJarPort());
+        sendPayload(Main.class.getResource("payloads/Lapse1.2.jar").getPath(), Config.getInstance().getHostIP(), Config.getInstance().getHostJarPort());
 
     }
     public static void sendHen(){
-        sendPayload(Main.class.getResource("payloads/goldhen.bin").getPath(), Config.getHostIP(), Config.getHostBinPort());
+        sendPayload(Main.class.getResource("payloads/goldhen.bin").getPath(), Config.getInstance().getHostIP(), Config.getInstance().getHostBinPort());
     }
     public static void sendCustom(String filePath){
         if(filePath.endsWith(".jar")){
-            sendPayload(filePath, Config.getHostIP(), Config.getHostJarPort());
+            sendPayload(filePath, Config.getInstance().getHostIP(), Config.getInstance().getHostJarPort());
         }else{
-            sendPayload(filePath, Config.getHostIP(), Config.getHostBinPort());
+            sendPayload(filePath, Config.getInstance().getHostIP(), Config.getInstance().getHostBinPort());
         }
     }
 }
