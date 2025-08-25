@@ -3,48 +3,74 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane fx:controller="codes.vault.pgkbridge.controllers.PayloadController" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@../css/main.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="700.0" stylesheets="@../css/main.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="codes.vault.pgkbridge.controllers.PayloadController">
    <children>
-      <VBox prefHeight="200.0" prefWidth="100.0">
+      <VBox alignment="TOP_CENTER" spacing="30.0" styleClass="card">
          <children>
-            <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0">
+            <!-- Quick Send Section -->
+            <VBox alignment="CENTER" spacing="15.0" styleClass="card">
                <children>
-                  <Label text="Quick Send Payloads" textAlignment="CENTER" />
-                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                  <Label styleClass="subtitle" text="Quick Send Payloads" />
+                  <HBox alignment="CENTER" spacing="20.0">
                      <children>
-                        <Button fx:id="lapseBtn" mnemonicParsing="false" onAction="#sendLapse" text="Lapse V1.2" />
-                        <Button fx:id="henBtn" mnemonicParsing="false" onAction="#sendHen" text="GoldHen" />
+                        <VBox alignment="CENTER" spacing="8.0">
+                           <children>
+                              <Button fx:id="lapseBtn" mnemonicParsing="false" onAction="#sendLapse" prefWidth="120.0" styleClass="success" text="Lapse V1.2" />
+                           </children>
+                        </VBox>
+                        <Separator orientation="VERTICAL" />
+                        <VBox alignment="CENTER" spacing="8.0">
+                           <children>
+                              <Button fx:id="henBtn" mnemonicParsing="false" onAction="#sendHen" prefWidth="120.0" styleClass="warning" text="GoldHen" />
+                           </children>
+                        </VBox>
                      </children>
-                     <VBox.margin>
-                        <Insets />
-                     </VBox.margin>
                   </HBox>
                </children>
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
             </VBox>
-            <VBox alignment="TOP_CENTER" layoutX="10.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0">
+            
+            <!-- Custom Payload Section -->
+            <VBox alignment="CENTER" spacing="15.0" styleClass="card">
                <children>
-                  <Label text="Custom Payload" textAlignment="CENTER" />
-                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                  <Label styleClass="subtitle" text="Custom Payload" />
+                  <VBox spacing="10.0">
                      <children>
-                        <Label text="File Path" />
-                        <TextField fx:id="filePath" />
-                        <Button fx:id="sendBtn" mnemonicParsing="false" onAction="#sendCustom" text="Send" />
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label minWidth="80.0" text="File Path:" />
+                              <TextField fx:id="filePath" promptText="Select or enter payload file path..." HBox.hgrow="ALWAYS" />
+                              <Button fx:id="browseBtn" styleClass="secondary" text="Browse..." />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER" spacing="10.0">
+                           <children>
+                              <Button fx:id="sendBtn" mnemonicParsing="false" onAction="#sendCustom" prefWidth="120.0" text="Send Payload" />
+                           </children>
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </HBox>
                      </children>
-                     <VBox.margin>
-                        <Insets />
-                     </VBox.margin>
-                  </HBox>
+                  </VBox>
                </children>
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
             </VBox>
+
          </children>
+         <padding>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+         </padding>
       </VBox>
    </children>
-   <padding>
-      <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-   </padding>
 </StackPane>

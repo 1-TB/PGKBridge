@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.stage.FileChooser;
 
 import java.io.File;
 import java.net.URL;
@@ -15,11 +16,12 @@ public class PayloadController implements Initializable {
     @FXML Button lapseBtn;
     @FXML Button henBtn;
     @FXML Button sendBtn;
+    @FXML Button browseBtn;
     @FXML TextField filePath;
 
     @Override
     public void initialize(URL location, ResourceBundle resources){
-
+        browseBtn.setOnAction(e -> browseForFile());
     }
 
     @FXML
@@ -49,7 +51,19 @@ public class PayloadController implements Initializable {
 
     }
 
-
-
+    private void browseForFile() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Select Payload File");
+        fileChooser.getExtensionFilters().addAll(
+            new FileChooser.ExtensionFilter("Binary Files", "*.bin"),
+            new FileChooser.ExtensionFilter("JAR Files", "*.jar"),
+            new FileChooser.ExtensionFilter("All Files", "*.*")
+        );
+        
+        File selectedFile = fileChooser.showOpenDialog(browseBtn.getScene().getWindow());
+        if (selectedFile != null) {
+            filePath.setText(selectedFile.getAbsolutePath());
+        }
+    }
 
 }
