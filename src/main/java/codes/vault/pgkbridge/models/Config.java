@@ -24,10 +24,10 @@ public class Config {
 
     private Config() {
         // Initialize properties with saved values
-        hostIP.set(prefs.get("hostIP", "127.0.0.1"));
-        hostBinPort.set(prefs.getInt("hostBinPort", 9025));
+        hostIP.set(prefs.get("hostIP", "192.168.1.100"));
+        hostBinPort.set(prefs.getInt("hostBinPort", 9020));
         hostJarPort.set(prefs.getInt("hostJarPort", 9025));
-        hostPkgPort.set(prefs.getInt("hostPkgPort", 9025));
+        hostPkgPort.set(prefs.getInt("hostPkgPort", 12800));
 
         // Add listeners to save changes automatically
         hostIP.addListener((obs, oldVal, newVal) -> prefs.put("hostIP", newVal));
